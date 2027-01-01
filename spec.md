@@ -19,7 +19,7 @@ Na primeira abertura de todas, o site começa em Pop Básico, 100 BPM.
 
 ## 2. Ritmos
 
-São 5 estilos e 14 variações. A primeira de cada estilo é a padrão.
+São 6 estilos e 17 variações. A primeira de cada estilo é a padrão.
 
 | Estilo | Variação | BPM | Compasso | Instrumentos e levada |
 |---|---|---|---|---|
@@ -29,6 +29,9 @@ São 5 estilos e 14 variações. A primeira de cada estilo é a padrão.
 | Rock | Básico | 120 | 4/4 | Bumbo e caixa fortes, chimbal meio aberto |
 | Rock | Balada 6/8 | 65 | 6/8 | Chimbal em três por tempo, caixa no 2º tempo do compasso |
 | Rock | Rápido | 150 | 4/4 | Bumbo mais cheio, caixa no 2 e no 4, prato de condução |
+| Reggae | One drop | 75 | 4/4 | Bumbo e aro juntos no 2 e no 4, chimbal acentuado no contratempo |
+| Reggae | Rockers | 80 | 4/4 | Bumbo no 1 e no 3, caixa no 2 e no 4, chimbal aberto no contratempo |
+| Reggae | Steppers | 70 | 4/4 | Bumbo em todas as colcheias, aro no 2 e no 4 |
 | Samba | Tradicional | 95 | 2/4 | Surdo forte no 2º tempo, pandeiro, tamborim no teleco-teco, ganzá |
 | Samba | Samba-canção | 65 | 2/4 | Surdo suave, pandeiro leve, ganzá |
 | Samba | Partido-alto | 92 | 2/4 | Surdo, pandeiro com tapa bem marcado, tamborim |
@@ -73,7 +76,7 @@ Estilo, variação, BPM e a chave da contagem, guardados no próprio aparelho.
 
 ## 4. Tela
 
-- Uma tela só, na vertical, sem rolagem nos iPhones atuais.
+- Uma tela só, sem rolagem nos iPhones atuais. Pensada para o celular em pé; deitado, vira duas colunas.
 - De cima para baixo: estilos, variações, BPM, play.
 - Botões com pelo menos 48 px de altura.
 - Tema escuro e texto em português.
@@ -147,7 +150,7 @@ CREDITOS.md            origem e licença de cada som
 ## 9. Pronto quando
 
 - [x] Com o site parado, dá para trocar de estilo e iniciar com 2 toques.
-- [x] Os 14 ritmos tocam por 5 minutos sem falha nem atraso perceptível.
+- [x] Os 17 ritmos tocam por 5 minutos sem falha nem atraso perceptível.
 - [x] O BPM muda durante a música sem corte.
 - [x] A troca de ritmo entra no início do ciclo e mantém o BPM.
 - [x] O Tap acerta um metrônomo de 100 BPM com erro de até 2 BPM.

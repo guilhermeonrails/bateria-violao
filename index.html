@@ -53,8 +53,8 @@
   header { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--apoio); min-height: 16px; }
   h1 { font: inherit; }
 
-  .estilos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
-  .estilos button { min-height: 56px; font-size: 16px; font-weight: 700; }
+  .estilos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  .estilos button { min-height: 50px; font-size: 16px; font-weight: 700; }
   .variacoes { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; }
   .variacoes button { grid-column: span 2; min-height: 54px; font-size: 15px; }
   .variacoes.duas button { grid-column: span 3; }
@@ -117,9 +117,10 @@
   /* celular deitado: ritmo e play à esquerda, tempo à direita */
   @media (orientation: landscape) and (max-height: 500px) {
     main { max-width: 900px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto 1fr auto; column-gap: 18px; row-gap: 8px; }
-    header { grid-column: 1 / -1; }
-    .estilos, .variacoes, .rodape, #play { grid-column: 1; }
-    .tempo { grid-column: 2; grid-row: 2 / 6; }
+    header, .estilos { grid-column: 1 / -1; }
+    .estilos { grid-template-columns: repeat(6, 1fr); }
+    .variacoes, .rodape, #play { grid-column: 1; }
+    .tempo { grid-column: 2; grid-row: 3 / 6; }
     .numero output { font-size: 60px; }
   }
   @media (max-width: 359px) { .estilos button, .variacoes button { font-size: 13.5px; } }
@@ -213,6 +214,7 @@ const CORTA = {
    suingue = adianta ou atrasa cada passo dentro do tempo (fração do tempo).
    ganho = iguala o volume entre os ritmos. */
 const RODA = [0, 0.008, -0.018, -0.026];
+const BALANCO = [0, 0.05, 0, 0.05];   // reggae: semicolcheias levemente atrasadas
 const RITMOS = {
   Pop: {
     'Básico': { bpm: 100, ganho: 1.97, grade: {
@@ -243,6 +245,21 @@ const RITMOS = {
       bumbo:         '9... ..7. 9.7. ....',
       caixaForte:    '.... 9... .... 9...',
       conducao:      '9.6. 9.6. 9.6. 9.6.' } },
+  },
+  Reggae: {
+    'One drop': { bpm: 75, ganho: 2.95, suingue: BALANCO, grade: {
+      bumbo:         '.... 9... .... 9...',
+      aro:           '.... 9... .... 9...',
+      chimbal:       '6.8. 6.85 6.8. 6.85' } },
+    'Rockers': { bpm: 80, ganho: 2.16, suingue: BALANCO, grade: {
+      bumbo:         '9... ..6. 9... ..6.',
+      caixa:         '.... 9... .... 9...',
+      chimbal:       '7..5 7... 7..5 7...',
+      chimbalAberto: '..7. ..7. ..7. ..7.' } },
+    'Steppers': { bpm: 70, ganho: 1.62, suingue: BALANCO, grade: {
+      bumbo:         '9.8. 9.8. 9.8. 9.8.',
+      aro:           '.... 9... .... 9..5',
+      chimbal:       '6586 6586 6586 6586' } },
   },
   Samba: {
     'Tradicional': { bpm: 95, ganho: 1.84, suingue: RODA, grade: {
