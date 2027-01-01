@@ -23,23 +23,25 @@ São 6 estilos e 17 variações. A primeira de cada estilo é a padrão.
 
 | Estilo | Variação | BPM | Compasso | Instrumentos e levada |
 |---|---|---|---|---|
-| Pop | Básico | 100 | 4/4 | Bumbo, caixa no 2 e no 4, chimbal em colcheias |
-| Pop | Balada | 72 | 4/4 | Bumbo espaçado, aro da caixa no 2 e no 4, chimbal leve |
-| Pop | Dançante | 118 | 4/4 | Bumbo em todos os tempos, caixa com palma, chimbal aberto no contratempo |
-| Rock | Básico | 120 | 4/4 | Bumbo e caixa fortes, chimbal meio aberto |
-| Rock | Balada 6/8 | 65 | 6/8 | Chimbal em três por tempo, caixa no 2º tempo do compasso |
-| Rock | Rápido | 150 | 4/4 | Bumbo mais cheio, caixa no 2 e no 4, prato de condução |
+| Pop | Básico | 100 | 4/4 | Bumbo no 1 e no 3, caixa no 2 e no 4, chimbal em colcheias |
+| Pop | Balada | 72 | 4/4 | Bumbo no 1 e no 3, aro no 2 e no 4, chimbal só nos tempos |
+| Pop | Dançante | 118 | 4/4 | Bumbo em todos os tempos, caixa no 2 e no 4, chimbal no contratempo |
+| Rock | Básico | 120 | 4/4 | Bumbo no 1 e dobrado no 3, caixa forte, chimbal em colcheias |
+| Rock | Balada 6/8 | 65 | 6/8 | Bumbo e caixa alternados, chimbal em três por tempo |
+| Rock | Rápido | 150 | 4/4 | Bumbo no 1 e no 3, caixa forte, chimbal só nos tempos |
 | Reggae | One drop | 75 | 4/4 | Bumbo e aro juntos no 2 e no 4, chimbal acentuado no contratempo |
-| Reggae | Rockers | 80 | 4/4 | Bumbo no 1 e no 3, caixa no 2 e no 4, chimbal aberto no contratempo |
-| Reggae | Steppers | 70 | 4/4 | Bumbo em todas as colcheias, aro no 2 e no 4 |
-| Samba | Tradicional | 95 | 2/4 | Surdo forte no 2º tempo, pandeiro, tamborim no teleco-teco, ganzá |
-| Samba | Samba-canção | 65 | 2/4 | Surdo suave, pandeiro leve, ganzá |
-| Samba | Partido-alto | 92 | 2/4 | Surdo, pandeiro com tapa bem marcado, tamborim |
-| Pagode | Romântico | 75 | 2/4 | Tantã, pandeiro, repique de mão discreto |
-| Pagode | Animado | 95 | 2/4 | Tantã, pandeiro, repique de mão cheio, tamborim |
-| MPB | Bossa | 70 | 2/4 | Bumbo suave, aro na clave da bossa, vassourinha ou chimbal |
-| MPB | Baião | 95 | 2/4 | Bumbo grave fazendo a zabumba, triângulo, aro |
-| MPB | Ijexá | 88 | 4/4 | Agogô, congas, chocalho |
+| Reggae | Rockers | 80 | 4/4 | Bumbo no 1 e no 3, caixa no 2 e no 4, chimbal no contratempo |
+| Reggae | Steppers | 70 | 4/4 | Bumbo em todas as colcheias, aro no 2 e no 4, chimbal no contratempo |
+| Samba | Tradicional | 95 | 2/4 | Surdo forte no 2º tempo, pandeiro, tamborim no teleco-teco |
+| Samba | Samba-canção | 65 | 2/4 | Surdo suave e pandeiro leve |
+| Samba | Partido-alto | 92 | 2/4 | Surdo e pandeiro com tapa bem marcado |
+| Pagode | Romântico | 75 | 2/4 | Tantã e pandeiro |
+| Pagode | Animado | 95 | 2/4 | Tantã, pandeiro e um toque de repique de mão |
+| MPB | Bossa | 70 | 2/4 | Bumbo suave, aro na clave da bossa, chimbal leve |
+| MPB | Baião | 95 | 2/4 | Zabumba e triângulo |
+| MPB | Ijexá | 88 | 4/4 | Agogô e conga |
+
+**Levadas básicas:** cada ritmo tem só o essencial. Não há chimbal aberto nem meio aberto em nenhum estilo, e o chimbal fechado fica bem atrás do bumbo e da caixa.
 
 Samba e pagode têm som de roda, sem bateria completa.
 
@@ -99,14 +101,12 @@ Só entram gravações de uso livre. Os sons do Logic e do GarageBand ficam de f
 | Peças | Fonte |
 |---|---|
 | Bateria acústica | [Virtuosity Drums](https://github.com/sfzinstruments/virtuosity_drums) |
-| Vassourinha | [Swirly Drums](https://github.com/sfzinstruments/karoryfer.swirly-drums) |
-| Agogô, chocalho, triângulo, congas, palmas, contagem | [VCSL](https://github.com/sgossner/VCSL) |
+| Agogô, triângulo, conga, contagem | [VCSL](https://github.com/sgossner/VCSL) |
 | Zabumba | Bumbo sinfônico da VCSL, reafinado (único substituto) |
 | Pandeiro e tamborim | Freesound, MeanRaccoon |
 | Surdo | Freesound, igorfiche01 |
 | Tantã | Freesound, justinrobert |
 | Repique de mão | Freesound, BeppeB (repinique tocado com a mão) |
-| Ganzá | Freesound, Ilson_Junior |
 
 Todas são CC0. A origem de cada arquivo está em `CREDITOS.md`.
 

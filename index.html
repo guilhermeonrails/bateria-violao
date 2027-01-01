@@ -173,36 +173,25 @@ const PECAS = {
   caixa: { n: 4, vol: 0.742, pan: 0.05 },
   caixaForte: { n: 4, vol: 0.828, pan: 0.05 },
   aro: { n: 4, vol: 0.649, pan: 0.1 },
-  chimbal: { n: 6, vol: 0.236, pan: 0.25 },
-  chimbalMeio: { n: 4, vol: 0.151, pan: 0.25 },
-  chimbalAberto: { n: 2, vol: 0.15, pan: 0.25 },
-  conducao: { n: 3, vol: 0.196, pan: -0.3 },
-  palma: { n: 4, vol: 0.545, pan: -0.1 },
-  vassoura: { n: 4, vol: 0.159, pan: 0.15 },
+  chimbal: { n: 6, vol: 0.095, pan: 0.15 },
   baqueta: { n: 2, vol: 0.784, pan: 0 },
   surdo: { n: 5, vol: 0.638, pan: 0 },
   surdoAbafado: { n: 3, vol: 0.49, pan: 0 },
   tantaGrave: { n: 3, vol: 0.609, pan: 0 },
   tantaTapa: { n: 2, vol: 0.494, pan: 0 },
   pandeiroGrave: { n: 4, vol: 1, pan: 0.3 },
-  pandeiroPonta: { n: 6, vol: 0.46, pan: 0.3 },
+  pandeiroPonta: { n: 6, vol: 0.33, pan: 0.3 },
   pandeiroTapa: { n: 4, vol: 0.525, pan: 0.3 },
   repique: { n: 3, vol: 0.465, pan: -0.35 },
-  repiqueTapa: { n: 3, vol: 0.384, pan: -0.35 },
   tamborim: { n: 5, vol: 0.579, pan: -0.25 },
-  tamborimFraco: { n: 4, vol: 0.147, pan: -0.25 },
-  ganza: { n: 5, vol: 0.135, pan: 0.45 },
-  chocalho: { n: 2, vol: 0.162, pan: 0.4 },
   agogoAlto: { n: 2, vol: 0.361, pan: -0.3 },
   agogoBaixo: { n: 1, vol: 0.231, pan: -0.3 },
   congaGrave: { n: 3, vol: 0.366, pan: 0.1 },
-  congaAguda: { n: 3, vol: 0.27, pan: 0.2 },
   zabumba: { n: 3, vol: 0.586, pan: 0 },
-  trianguloFechado: { n: 3, vol: 0.27, pan: -0.25 },
-  trianguloAberto: { n: 2, vol: 0.25, pan: -0.25 },
+  trianguloFechado: { n: 3, vol: 0.17, pan: -0.25 },
+  trianguloAberto: { n: 2, vol: 0.17, pan: -0.25 },
 };
 const CORTA = {
-  chimbal: ['chimbalAberto', 'chimbalMeio'], chimbalMeio: ['chimbalAberto', 'chimbalMeio'], chimbalAberto: ['chimbalAberto'],
   trianguloFechado: ['trianguloAberto'], trianguloAberto: ['trianguloAberto'],
   tantaTapa: ['tantaGrave'], tantaGrave: ['tantaGrave'], surdoAbafado: ['surdo'], surdo: ['surdo'],
 };
@@ -214,109 +203,92 @@ const CORTA = {
    suingue = adianta ou atrasa cada passo dentro do tempo (fração do tempo).
    ganho = iguala o volume entre os ritmos. */
 const RODA = [0, 0.008, -0.018, -0.026];
-const BALANCO = [0, 0.05, 0, 0.05];   // reggae: semicolcheias levemente atrasadas
 const RITMOS = {
   Pop: {
     'Básico': { bpm: 100, ganho: 1.97, grade: {
-      bumbo:         '9... ..7. ..8. ....',
-      caixa:         '.... 9... .... 9...',
-      chimbal:       '8.5. 8.5. 8.5. 8.5.' } },
-    'Balada': { bpm: 72, ganho: 2.95, grade: {
-      bumbo:         '8... ...5 7... ....',
-      aro:           '.... 8... .... 8...',
-      chimbal:       '6.4. 6.4. 6.4. 6.4.' } },
-    'Dançante': { bpm: 118, ganho: 1.50, grade: {
-      bumbo:         '9... 9... 9... 9...',
-      caixa:         '.... 8... .... 8...',
-      palma:         '.... 8... .... 8...',
-      chimbalAberto: '..7. ..7. ..7. ..7.',
-      chimbal:       '6..4 6..4 6..4 6..4' } },
+      bumbo:            '9... .... 9... ....',
+      caixa:            '.... 9... .... 9...',
+      chimbal:          '8.6. 8.6. 8.6. 8.6.' } },
+    'Balada': { bpm: 72, ganho: 2.70, grade: {
+      bumbo:            '8... .... 8... ....',
+      aro:              '.... 8... .... 8...',
+      chimbal:          '7... 7... 7... 7...' } },
+    'Dançante': { bpm: 118, ganho: 1.45, grade: {
+      bumbo:            '9... 9... 9... 9...',
+      caixa:            '.... 9... .... 9...',
+      chimbal:          '..8. ..8. ..8. ..8.' } },
   },
   Rock: {
-    'Básico': { bpm: 120, ganho: 1.50, grade: {
-      bumbo:         '9... .... 9.8. ....',
-      caixaForte:    '.... 9... .... 9...',
-      chimbalMeio:   '9.6. 9.6. 9.6. 9.6.' } },
-    'Balada 6/8': { bpm: 65, ganho: 2.13, grade: {
-      bumbo:         '9.. ... 8.6 ...',
-      caixa:         '... 9.. ... 9..',
-      chimbal:       '856 856 856 856' } },
-    'Rápido': { bpm: 150, ganho: 1.33, grade: {
-      bumbo:         '9... ..7. 9.7. ....',
-      caixaForte:    '.... 9... .... 9...',
-      conducao:      '9.6. 9.6. 9.6. 9.6.' } },
+    'Básico': { bpm: 120, ganho: 1.55, grade: {
+      bumbo:            '9... .... 9.8. ....',
+      caixaForte:       '.... 9... .... 9...',
+      chimbal:          '9.7. 9.7. 9.7. 9.7.' } },
+    'Balada 6/8': { bpm: 65, ganho: 1.91, grade: {
+      bumbo:            '9.. ... 9.. ...',
+      caixa:            '... 9.. ... 9..',
+      chimbal:          '866 866 866 866' } },
+    'Rápido': { bpm: 150, ganho: 1.51, grade: {
+      bumbo:            '9... .... 9... ....',
+      caixaForte:       '.... 9... .... 9...',
+      chimbal:          '9... 9... 9... 9...' } },
   },
   Reggae: {
-    'One drop': { bpm: 75, ganho: 2.95, suingue: BALANCO, grade: {
-      bumbo:         '.... 9... .... 9...',
-      aro:           '.... 9... .... 9...',
-      chimbal:       '6.8. 6.85 6.8. 6.85' } },
-    'Rockers': { bpm: 80, ganho: 2.16, suingue: BALANCO, grade: {
-      bumbo:         '9... ..6. 9... ..6.',
-      caixa:         '.... 9... .... 9...',
-      chimbal:       '7..5 7... 7..5 7...',
-      chimbalAberto: '..7. ..7. ..7. ..7.' } },
-    'Steppers': { bpm: 70, ganho: 1.62, suingue: BALANCO, grade: {
-      bumbo:         '9.8. 9.8. 9.8. 9.8.',
-      aro:           '.... 9... .... 9..5',
-      chimbal:       '6586 6586 6586 6586' } },
+    'One drop': { bpm: 75, ganho: 1.68, grade: {
+      bumbo:            '.... 9... .... 9...',
+      aro:              '.... 9... .... 9...',
+      chimbal:          '6.8. 6.8. 6.8. 6.8.' } },
+    'Rockers': { bpm: 80, ganho: 1.84, grade: {
+      bumbo:            '9... .... 9... ....',
+      caixa:            '.... 9... .... 9...',
+      chimbal:          '..8. ..8. ..8. ..8.' } },
+    'Steppers': { bpm: 70, ganho: 1.59, grade: {
+      bumbo:            '9.8. 9.8. 9.8. 9.8.',
+      aro:              '.... 9... .... 9...',
+      chimbal:          '..8. ..8. ..8. ..8.' } },
   },
   Samba: {
-    'Tradicional': { bpm: 95, ganho: 1.84, suingue: RODA, grade: {
-      surdo:         '.... 9... .... 9...',
-      surdoAbafado:  '7... .... 7... ....',
-      pandeiroGrave: '6..5 8... 6..5 8...',
-      pandeiroPonta: '.56. .567 .56. .567',
-      tamborim:      '8.8. 89.8 .8.8 9.8.',
-      tamborimFraco: '.6.6 ..6. 6.6. .6.6',
-      ganza:         '8567 8567 8567 8567' } },
-    'Samba-canção': { bpm: 65, ganho: 4.42, suingue: RODA, grade: {
-      surdo:         '.... 7... .... 7...',
-      surdoAbafado:  '5... .... 5... ....',
-      pandeiroGrave: '5... 6... 5... 6..4',
-      pandeiroPonta: '..5. ..45 ..5. ..5.',
-      ganza:         '8456 8456 8456 8456' } },
-    'Partido-alto': { bpm: 92, ganho: 1.80, suingue: RODA, grade: {
-      surdo:         '.... 9... .... 9...',
-      surdoAbafado:  '6... .... 6... ....',
-      pandeiroGrave: '8... .7.6 8... .7.6',
-      pandeiroTapa:  '..9. .... ..9. ....',
-      pandeiroPonta: '.5.5 5.5. .5.5 5.5.',
-      tamborim:      '.7.8 ..7. 7.8. .7.8' } },
+    'Tradicional': { bpm: 95, ganho: 1.93, suingue: RODA, grade: {
+      surdo:            '.... 9... .... 9...',
+      surdoAbafado:     '7... .... 7... ....',
+      pandeiroGrave:    '6... 7... 6... 7...',
+      pandeiroPonta:    '..67 ..67 ..67 ..67',
+      tamborim:         '8.8. 88.8 .8.8 8.8.' } },
+    'Samba-canção': { bpm: 65, ganho: 3.12, suingue: RODA, grade: {
+      surdo:            '.... 8... .... 8...',
+      surdoAbafado:     '6... .... 6... ....',
+      pandeiroPonta:    '..6. ..6. ..6. ..6.' } },
+    'Partido-alto': { bpm: 92, ganho: 2.07, suingue: RODA, grade: {
+      surdo:            '.... 9... .... 9...',
+      surdoAbafado:     '7... .... 7... ....',
+      pandeiroGrave:    '7... ..6. 7... ..6.',
+      pandeiroTapa:     '..9. .... ..9. ....' } },
   },
   Pagode: {
-    'Romântico': { bpm: 75, ganho: 2.58, suingue: RODA, grade: {
-      tantaGrave:    '.... 9... ...6 9...',
-      tantaTapa:     '7..5 ..5. 7... ..5.',
-      pandeiroGrave: '6... 7... 6... 7...',
-      pandeiroPonta: '.565 .565 .565 .565',
-      repique:       '...5 ..5. ...5 .5..',
-      repiqueTapa:   '.... .... .... ...5' } },
-    'Animado': { bpm: 95, ganho: 1.60, suingue: RODA, grade: {
-      tantaGrave:    '...6 9... ..6. 9..6',
-      tantaTapa:     '7.5. ..6. 7... ..6.',
-      pandeiroGrave: '7..5 8... 7..5 8...',
-      pandeiroPonta: '.56. .565 .56. .565',
-      repique:       '.6.7 ..7. .6.7 ..6.',
-      repiqueTapa:   '7... 7..6 7... 7..6',
-      tamborim:      '7.7. 78.7 .7.7 8.7.' } },
+    'Romântico': { bpm: 75, ganho: 3.04, suingue: RODA, grade: {
+      tantaGrave:       '.... 9... .... 9...',
+      tantaTapa:        '7... .... 7... ....',
+      pandeiroGrave:    '6... 6... 6... 6...',
+      pandeiroPonta:    '..66 ..66 ..66 ..66' } },
+    'Animado': { bpm: 95, ganho: 2.07, suingue: RODA, grade: {
+      tantaGrave:       '...6 9... ...6 9...',
+      tantaTapa:        '7... .... 7... ....',
+      pandeiroGrave:    '6... 7... 6... 7...',
+      pandeiroPonta:    '..67 ..67 ..67 ..67',
+      repique:          '.... ..7. .... ..7.' } },
   },
   MPB: {
-    'Bossa': { bpm: 70, ganho: 2.54, grade: {
-      bumboSuave:    '8..6 8..6 8..6 8..6',
-      aro:           '8..7 ..8. ..7. .7..',
-      vassoura:      '8576 8576 8576 8576' } },
-    'Baião': { bpm: 95, ganho: 1.82, grade: {
-      zabumba:       '9..8 .... 9..8 ....',
-      aro:           '.... ..8. .... ..8.',
-      trianguloFechado: '86.6 86.6 86.6 86.6',
+    'Bossa': { bpm: 70, ganho: 2.53, grade: {
+      bumboSuave:       '8..6 8..6 8..6 8..6',
+      aro:              '8..8 ..8. ..8. .8..',
+      chimbal:          '6.6. 6.6. 6.6. 6.6.' } },
+    'Baião': { bpm: 95, ganho: 1.63, grade: {
+      zabumba:          '9..8 .... 9..8 ....',
+      trianguloFechado: '7... 7... 7... 7...',
       trianguloAberto:  '..8. ..8. ..8. ..8.' } },
-    'Ijexá': { bpm: 88, ganho: 2.26, grade: {
-      agogoAlto:     '9.8. .... .9.8 ....',
-      agogoBaixo:    '.... 98.8 .... 9.8.',
-      congaGrave:    '9... ..7. ..8. 9...',
-      congaAguda:    '..6. 7..6 6..6 ..6.',
-      chocalho:      '8576 8576 8576 8576' } },
+    'Ijexá': { bpm: 88, ganho: 3.04, grade: {
+      agogoAlto:        '9.8. .... .9.8 ....',
+      agogoBaixo:       '.... 98.8 .... 9.8.',
+      congaGrave:       '9... .... 9... ....' } },
   },
 };
 
