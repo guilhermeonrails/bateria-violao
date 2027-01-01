@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bateria para violão</title>
+<meta name="description" content="Ritmos de bateria e percussão em loop para tocar violão junto.">
+<meta name="theme-color" content="#16110d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bateria">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+  :root {
+    color-scheme: dark;
+    --fundo: #16110d;
+    --peca: #271f18;
+    --peca-alta: #362b21;
+    --texto: #f7efe4;
+    --apoio: #b9a995;
+    --latao: #f0b040;
+    --sobre-latao: #1d1408;
+    --parar: #e0603f;
+    --raio: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { height: 100%; background: var(--fundo); -webkit-text-size-adjust: 100%; }
+  body {
+    min-height: 100vh; min-height: 100dvh;
+    display: flex; justify-content: center;
+    background: var(--fundo); color: var(--texto);
+    font: 600 16px/1.2 ui-rounded, "SF Pro Rounded", system-ui, -apple-system, sans-serif;
+    -webkit-user-select: none; user-select: none;
+    -webkit-touch-callout: none;
+  }
+  main {
+    width: 100%; max-width: 460px;
+    display: flex; flex-direction: column; gap: 10px;
+    padding: calc(10px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right))
+             calc(12px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));
+  }
+  button {
+    font: inherit; color: inherit; border: 2px solid transparent; border-radius: var(--raio);
+    background: var(--peca); min-height: 48px; padding: 0 4px; cursor: pointer;
+    touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  }
+  button:active { background: var(--peca-alta); }
+  :focus-visible { outline: 3px solid var(--texto); outline-offset: 2px; }
+
+  header { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--apoio); min-height: 16px; }
+  h1 { font: inherit; }
+
+  .estilos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+  .estilos button { min-height: 56px; font-size: 16px; font-weight: 700; }
+  .variacoes { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; }
+  .variacoes button { grid-column: span 2; min-height: 54px; font-size: 15px; }
+  .variacoes.duas button { grid-column: span 3; }
+  .variacoes small { display: block; margin-top: 3px; font-size: 12px; font-weight: 500; color: var(--apoio); }
+
+  button.sel { background: var(--latao); color: var(--sobre-latao); }
+  button.sel small { color: inherit; }
+  button.prox { border: 2px dashed var(--latao); color: var(--latao); }
+  button.prox small { color: inherit; }
+
+  .tempo { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+  .leitura { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; align-items: stretch; }
+  .numero { display: flex; align-items: baseline; justify-content: center; gap: 6px; }
+  .numero output { font-size: clamp(60px, 11.5dvh, 92px); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+  .numero span { font-size: 14px; color: var(--apoio); }
+  #tap { background: var(--peca); font-size: 20px; font-weight: 800; }
+  #tap small { display: block; margin-top: 3px; font-size: 12px; font-weight: 500; color: var(--apoio); }
+  #tap:active { background: var(--latao); color: var(--sobre-latao); }
+  #tap:active small { color: inherit; }
+  .passos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+  .passos button { font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  input[type=range] {
+    -webkit-appearance: none; appearance: none; width: 100%; height: 48px; margin: 0;
+    background: transparent; touch-action: none; cursor: pointer; --p: 50%;
+  }
+  input[type=range]::-webkit-slider-runnable-track {
+    height: 12px; border-radius: 6px;
+    background: linear-gradient(90deg, var(--latao) var(--p), var(--peca-alta) var(--p));
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 36px; height: 36px; margin-top: -12px; border-radius: 50%;
+    background: var(--texto); border: 0;
+  }
+  input[type=range]::-moz-range-track { height: 12px; border-radius: 6px; background: var(--peca-alta); }
+  input[type=range]::-moz-range-progress { height: 12px; border-radius: 6px; background: var(--latao); }
+  input[type=range]::-moz-range-thumb { width: 36px; height: 36px; border-radius: 50%; background: var(--texto); border: 0; }
+
+  .rodape { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  #estado { flex: 1; min-width: 0; font-size: 15px; line-height: 1.25; }
+  #estado small { display: block; font-size: 13px; font-weight: 500; color: var(--apoio); }
+  #estado small.prox { color: var(--latao); }
+  #contagem { display: flex; align-items: center; gap: 9px; padding: 0 2px; background: none; font-size: 14px; }
+  #contagem i { width: 46px; height: 28px; border-radius: 14px; background: var(--peca-alta); padding: 3px; }
+  #contagem i::before { content: ""; display: block; width: 22px; height: 22px; border-radius: 50%; background: var(--apoio); transition: transform .15s; }
+  #contagem[aria-checked=true] i { background: var(--latao); }
+  #contagem[aria-checked=true] i::before { transform: translateX(18px); background: var(--sobre-latao); }
+
+  #play {
+    min-height: clamp(76px, 13dvh, 108px); border-radius: 22px; background: var(--latao); color: var(--sobre-latao);
+    font-size: 24px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 14px;
+  }
+  #play:active { filter: brightness(.9); }
+  #play svg { width: 28px; height: 28px; fill: currentColor; }
+  #play .quadrado { display: none; }
+  .tocando #play { background: var(--parar); color: #1c0b05; }
+  .tocando #play .quadrado { display: block; }
+  .tocando #play .triangulo { display: none; }
+
+  /* celular deitado: ritmo e play à esquerda, tempo à direita */
+  @media (orientation: landscape) and (max-height: 500px) {
+    main { max-width: 900px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto 1fr auto; column-gap: 18px; row-gap: 8px; }
+    header { grid-column: 1 / -1; }
+    .estilos, .variacoes, .rodape, #play { grid-column: 1; }
+    .tempo { grid-column: 2; grid-row: 2 / 6; }
+    .numero output { font-size: 60px; }
+  }
+  @media (max-width: 359px) { .estilos button, .variacoes button { font-size: 13.5px; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <header><h1>Bateria para violão</h1><span id="offline"></span></header>
+  <div class="estilos" id="estilos" role="group" aria-label="Estilo"></div>
+  <div class="variacoes" id="variacoes" role="group" aria-label="Variação"></div>
+
+  <section class="tempo" aria-label="Tempo">
+    <div class="leitura">
+      <div class="numero"><output id="bpm" for="slider">100</output><span>BPM</span></div>
+      <button id="tap" type="button">Tap<small>bata no ritmo</small></button>
+    </div>
+    <input id="slider" type="range" min="40" max="200" step="1" value="100" aria-label="BPM">
+    <div class="passos">
+      <button type="button" data-passo="-5" aria-label="Diminuir 5">−5</button>
+      <button type="button" data-passo="-1" aria-label="Diminuir 1">−1</button>
+      <button type="button" data-passo="1" aria-label="Aumentar 1">+1</button>
+      <button type="button" data-passo="5" aria-label="Aumentar 5">+5</button>
+    </div>
+  </section>
+
+  <div class="rodape">
+    <div id="estado" role="status"></div>
+    <button id="contagem" type="button" role="switch" aria-checked="true"><span>Contagem</span><i aria-hidden="true"></i></button>
+  </div>
+  <button id="play" type="button">
+    <svg class="triangulo" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.8c0-1 1.1-1.6 2-1.1l14.3 9.2c.8.5.8 1.7 0 2.2L7 22.3c-.9.5-2-.1-2-1.1z"/></svg>
+    <svg class="quadrado" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/></svg>
+    <span>Tocar</span>
+  </button>
+</main>
+
+<script>
+'use strict';
+
+/* ───────── Sons ─────────
+   Trocou algum arquivo em sons/? Aumente VERSAO_SONS, senão os celulares
+   que já abriram o site continuam com a gravação antiga.
+   n = quantas gravações a peça tem (nome-1.wav, nome-2.wav...)
+   vol = volume   pan = esquerda (-1) a direita (1)   corta = silencia essas peças ao tocar */
+const VERSAO_SONS = 1;
+const PECAS = {
+  bumbo: { n: 4, vol: 0.447, pan: 0 },
+  bumboSuave: { n: 2, vol: 0.284, pan: 0 },
+  caixa: { n: 4, vol: 0.742, pan: 0.05 },
+  caixaForte: { n: 4, vol: 0.828, pan: 0.05 },
+  aro: { n: 4, vol: 0.649, pan: 0.1 },
+  chimbal: { n: 6, vol: 0.236, pan: 0.25 },
+  chimbalMeio: { n: 4, vol: 0.151, pan: 0.25 },
+  chimbalAberto: { n: 2, vol: 0.15, pan: 0.25 },
+  conducao: { n: 3, vol: 0.196, pan: -0.3 },
+  palma: { n: 4, vol: 0.545, pan: -0.1 },
+  vassoura: { n: 4, vol: 0.159, pan: 0.15 },
+  baqueta: { n: 2, vol: 0.784, pan: 0 },
+  surdo: { n: 5, vol: 0.638, pan: 0 },
+  surdoAbafado: { n: 3, vol: 0.49, pan: 0 },
+  tantaGrave: { n: 3, vol: 0.609, pan: 0 },
+  tantaTapa: { n: 2, vol: 0.494, pan: 0 },
+  pandeiroGrave: { n: 4, vol: 1, pan: 0.3 },
+  pandeiroPonta: { n: 6, vol: 0.46, pan: 0.3 },
+  pandeiroTapa: { n: 4, vol: 0.525, pan: 0.3 },
+  repique: { n: 3, vol: 0.465, pan: -0.35 },
+  repiqueTapa: { n: 3, vol: 0.384, pan: -0.35 },
+  tamborim: { n: 5, vol: 0.579, pan: -0.25 },
+  tamborimFraco: { n: 4, vol: 0.147, pan: -0.25 },
+  ganza: { n: 5, vol: 0.135, pan: 0.45 },
+  chocalho: { n: 2, vol: 0.162, pan: 0.4 },
+  agogoAlto: { n: 2, vol: 0.361, pan: -0.3 },
+  agogoBaixo: { n: 1, vol: 0.231, pan: -0.3 },
+  congaGrave: { n: 3, vol: 0.366, pan: 0.1 },
+  congaAguda: { n: 3, vol: 0.27, pan: 0.2 },
+  zabumba: { n: 3, vol: 0.586, pan: 0 },
+  trianguloFechado: { n: 3, vol: 0.27, pan: -0.25 },
+  trianguloAberto: { n: 2, vol: 0.25, pan: -0.25 },
+};
+const CORTA = {
+  chimbal: ['chimbalAberto', 'chimbalMeio'], chimbalMeio: ['chimbalAberto', 'chimbalMeio'], chimbalAberto: ['chimbalAberto'],
+  trianguloFechado: ['trianguloAberto'], trianguloAberto: ['trianguloAberto'],
+  tantaTapa: ['tantaGrave'], tantaGrave: ['tantaGrave'], surdoAbafado: ['surdo'], surdo: ['surdo'],
+};
+
+/* ───────── Ritmos ─────────
+   Cada linha é um ciclo de 4 tempos. Cada caractere é um passo:
+   "." é silêncio e 1 a 9 é a força da batida. Espaços só separam os tempos.
+   16 passos = 4 por tempo. 12 passos = 3 por tempo (6/8).
+   suingue = adianta ou atrasa cada passo dentro do tempo (fração do tempo).
+   ganho = iguala o volume entre os ritmos. */
+const RODA = [0, 0.008, -0.018, -0.026];
+const RITMOS = {
+  Pop: {
+    'Básico': { bpm: 100, ganho: 1.97, grade: {
+      bumbo:         '9... ..7. ..8. ....',
+      caixa:         '.... 9... .... 9...',
+      chimbal:       '8.5. 8.5. 8.5. 8.5.' } },
+    'Balada': { bpm: 72, ganho: 2.95, grade: {
+      bumbo:         '8... ...5 7... ....',
+      aro:           '.... 8... .... 8...',
+      chimbal:       '6.4. 6.4. 6.4. 6.4.' } },
+    'Dançante': { bpm: 118, ganho: 1.50, grade: {
+      bumbo:         '9... 9... 9... 9...',
+      caixa:         '.... 8... .... 8...',
+      palma:         '.... 8... .... 8...',
+      chimbalAberto: '..7. ..7. ..7. ..7.',
+      chimbal:       '6..4 6..4 6..4 6..4' } },
+  },
+  Rock: {
+    'Básico': { bpm: 120, ganho: 1.50, grade: {
+      bumbo:         '9... .... 9.8. ....',
+      caixaForte:    '.... 9... .... 9...',
+      chimbalMeio:   '9.6. 9.6. 9.6. 9.6.' } },
+    'Balada 6/8': { bpm: 65, ganho: 2.13, grade: {
+      bumbo:         '9.. ... 8.6 ...',
+      caixa:         '... 9.. ... 9..',
+      chimbal:       '856 856 856 856' } },
+    'Rápido': { bpm: 150, ganho: 1.33, grade: {
+      bumbo:         '9... ..7. 9.7. ....',
+      caixaForte:    '.... 9... .... 9...',
+      conducao:      '9.6. 9.6. 9.6. 9.6.' } },
+  },
+  Samba: {
+    'Tradicional': { bpm: 95, ganho: 1.84, suingue: RODA, grade: {
+      surdo:         '.... 9... .... 9...',
+      surdoAbafado:  '7... .... 7... ....',
+      pandeiroGrave: '6..5 8... 6..5 8...',
+      pandeiroPonta: '.56. .567 .56. .567',
+      tamborim:      '8.8. 89.8 .8.8 9.8.',
+      tamborimFraco: '.6.6 ..6. 6.6. .6.6',
+      ganza:         '8567 8567 8567 8567' } },
+    'Samba-canção': { bpm: 65, ganho: 4.42, suingue: RODA, grade: {
+      surdo:         '.... 7... .... 7...',
+      surdoAbafado:  '5... .... 5... ....',
+      pandeiroGrave: '5... 6... 5... 6..4',
+      pandeiroPonta: '..5. ..45 ..5. ..5.',
+      ganza:         '8456 8456 8456 8456' } },
+    'Partido-alto': { bpm: 92, ganho: 1.80, suingue: RODA, grade: {
+      surdo:         '.... 9... .... 9...',
+      surdoAbafado:  '6... .... 6... ....',
+      pandeiroGrave: '8... .7.6 8... .7.6',
+      pandeiroTapa:  '..9. .... ..9. ....',
+      pandeiroPonta: '.5.5 5.5. .5.5 5.5.',
+      tamborim:      '.7.8 ..7. 7.8. .7.8' } },
+  },
+  Pagode: {
+    'Romântico': { bpm: 75, ganho: 2.58, suingue: RODA, grade: {
+      tantaGrave:    '.... 9... ...6 9...',
+      tantaTapa:     '7..5 ..5. 7... ..5.',
+      pandeiroGrave: '6... 7... 6... 7...',
+      pandeiroPonta: '.565 .565 .565 .565',
+      repique:       '...5 ..5. ...5 .5..',
+      repiqueTapa:   '.... .... .... ...5' } },
+    'Animado': { bpm: 95, ganho: 1.60, suingue: RODA, grade: {
+      tantaGrave:    '...6 9... ..6. 9..6',
+      tantaTapa:     '7.5. ..6. 7... ..6.',
+      pandeiroGrave: '7..5 8... 7..5 8...',
+      pandeiroPonta: '.56. .565 .56. .565',
+      repique:       '.6.7 ..7. .6.7 ..6.',
+      repiqueTapa:   '7... 7..6 7... 7..6',
+      tamborim:      '7.7. 78.7 .7.7 8.7.' } },
+  },
+  MPB: {
+    'Bossa': { bpm: 70, ganho: 2.54, grade: {
+      bumboSuave:    '8..6 8..6 8..6 8..6',
+      aro:           '8..7 ..8. ..7. .7..',
+      vassoura:      '8576 8576 8576 8576' } },
+    'Baião': { bpm: 95, ganho: 1.82, grade: {
+      zabumba:       '9..8 .... 9..8 ....',
+      aro:           '.... ..8. .... ..8.',
+      trianguloFechado: '86.6 86.6 86.6 86.6',
+      trianguloAberto:  '..8. ..8. ..8. ..8.' } },
+    'Ijexá': { bpm: 88, ganho: 2.26, grade: {
+      agogoAlto:     '9.8. .... .9.8 ....',
+      agogoBaixo:    '.... 98.8 .... 9.8.',
+      congaGrave:    '9... ..7. ..8. 9...',
+      congaAguda:    '..6. 7..6 6..6 ..6.',
+      chocalho:      '8576 8576 8576 8576' } },
+  },
+};
+
+const CICLO = 4;            // tempos por ciclo
+const BPM_MIN = 40, BPM_MAX = 200;
+
+for (const vars of Object.values(RITMOS)) for (const r of Object.values(vars)) {
+  r.linhas = Object.entries(r.grade).map(([peca, s]) => [peca, [...s.replace(/ /g, '')].map(c => c === '.' ? 0 : +c)]);
+  r.passos = r.linhas[0][1].length;
+}
+
+/* ───────── Estado ───────── */
+const $ = id => document.getElementById(id);
+const sel = { estilo: 'Pop', variacao: 'Básico', bpm: 100, contagem: true };
+try {
+  const s = JSON.parse(localStorage.getItem('bateria')) || {};
+  if (RITMOS[s.estilo]?.[s.variacao]) { sel.estilo = s.estilo; sel.variacao = s.variacao; }
+  if (s.bpm >= BPM_MIN && s.bpm <= BPM_MAX) sel.bpm = Math.round(s.bpm);
+  if (typeof s.contagem === 'boolean') sel.contagem = s.contagem;
+} catch {}
+function salvar() { try { localStorage.setItem('bateria', JSON.stringify(sel)); } catch {} }
+const ritmoSel = () => RITMOS[sel.estilo][sel.variacao];
+
+let fase = 'parado';        // parado | carregando | contando | tocando
+let noAr = null;            // { estilo, variacao, ritmo } que está soando
+let erroSom = '';
+
+/* ───────── Carregar sons ───────── */
+const buffers = {};         // peça → [AudioBuffer]
+const pedidos = {};         // peça → Promise
+const CACHE_SONS = 'bateria-sons-v' + VERSAO_SONS;
+let decodificador;
+
+async function baixar(url) {
+  let cache = null;
+  try { cache = await caches.open(CACHE_SONS); } catch {}   // sem https não existe cache
+  const guardado = cache && await cache.match(url);
+  if (guardado) return guardado.arrayBuffer();
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(url + ' ' + r.status);
+  if (cache) try { await cache.put(url, r.clone()); } catch {}
+  return r.arrayBuffer();
+}
+function carregarPeca(peca) {
+  return pedidos[peca] ||= (async () => {
+    decodificador ||= new OfflineAudioContext(1, 1, 44100);
+    buffers[peca] = await Promise.all(Array.from({ length: PECAS[peca].n }, async (_, i) =>
+      decodificador.decodeAudioData(await baixar(`sons/${peca}-${i + 1}.wav?v=${VERSAO_SONS}`))));
+  })().catch(e => { delete pedidos[peca]; throw e; });
+}
+const pecasDe = r => ['baqueta', ...Object.keys(r.grade)];
+const pronto = r => pecasDe(r).every(p => buffers[p]);
+const carregarRitmo = r => Promise.all(pecasDe(r).map(carregarPeca));
+
+async function carregarTudo() {
+  try {
+    await carregarRitmo(ritmoSel());
+    const fila = Object.keys(PECAS);
+    await Promise.all([0, 1, 2, 3].map(async () => { while (fila.length) await carregarPeca(fila.shift()); }));
+    erroSom = '';
+    if ('caches' in window) for (const k of await caches.keys())
+      if (k.startsWith('bateria-sons-') && k !== CACHE_SONS) await caches.delete(k);
+    if ('serviceWorker' in navigator) { await navigator.serviceWorker.ready; $('offline').textContent = 'Funciona sem internet'; }
+  } catch (e) {
+    console.warn('sons', e);
+    erroSom = location.protocol === 'file:' ? 'Abra pelo link do site, não pelo arquivo'
+      : 'Não consegui baixar todos os sons. Confira a internet';
+  }
+  desenhar();
+}
+
+/* ───────── Tocar ───────── */
+let ctx = null, entrada = null, relogio = 0, sessao = 0;
+let tProx = 0, passo = 0, tempoContagem = 0;
+const vivos = new Set();
+const ultima = {};          // última gravação usada de cada peça
+
+function montarSaida(c) {
+  const ent = c.createGain();
+  const lim = c.createDynamicsCompressor();
+  lim.threshold.value = -7; lim.knee.value = 5; lim.ratio.value = 12; lim.attack.value = 0.002; lim.release.value = 0.12;
+  // ambiente curto de sala, para as peças soarem no mesmo lugar
+  const n = Math.round(c.sampleRate * 0.4), ir = c.createBuffer(2, n, c.sampleRate);
+  for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / n * 7); }
+  const sala = c.createConvolver(); sala.buffer = ir;
+  const corteGrave = c.createBiquadFilter(); corteGrave.type = 'highpass'; corteGrave.frequency.value = 250;
+  const quanto = c.createGain(); quanto.gain.value = 0.11;
+  ent.connect(lim); ent.connect(corteGrave).connect(sala).connect(quanto).connect(lim);
+  const teto = c.createGain(); teto.gain.value = 0.85;     // folga para nunca estourar
+  lim.connect(teto).connect(c.destination);
+  return ent;
+}
+
+function bater(c, destino, peca, forca, t, ganho) {
+  const p = PECAS[peca], bs = buffers[peca];
+  let i = Math.floor(Math.random() * bs.length);
+  if (bs.length > 1 && i === ultima[peca]) i = (i + 1) % bs.length;
+  ultima[peca] = i;
+  for (const v of vivos) if (v.t < t && CORTA[peca]?.includes(v.peca)) { v.g.gain.setTargetAtTime(0, t, 0.012); v.src.stop(t + 0.1); }
+  const src = c.createBufferSource(), g = c.createGain(), pan = c.createStereoPanner();
+  src.buffer = bs[i];
+  g.gain.setValueAtTime(p.vol * ganho * Math.pow(forca / 9, 1.6) * (0.95 + Math.random() * 0.1), 0);
+  pan.pan.value = p.pan;
+  src.connect(g).connect(pan).connect(destino);
+  src.start(t);
+  const v = { src, g, t, peca };
+  vivos.add(v);
+  src.onended = () => { vivos.delete(v); pan.disconnect(); };
+}
+
+function tocarPasso(c, destino, r, n, t, tempo, agora) {
+  const porTempo = r.passos / CICLO;
+  const desvio = (r.suingue?.[n % porTempo] || 0) * tempo;
+  for (const [peca, forcas] of r.linhas) {
+    if (!forcas[n]) continue;
+    const humano = (Math.random() - 0.5) * 0.005;
+    bater(c, destino, peca, forcas[n], Math.max(agora, t + desvio + humano), r.ganho);
+  }
+}
+
+function avisar(t, f) {     // muda a tela na hora em que o som muda
+  const s = sessao;
+  setTimeout(() => { if (s === sessao) { f(); desenhar(); } }, Math.max(0, (t - ctx.currentTime) * 1000));
+}
+
+function agendar() {
+  const agora = ctx.currentTime;
+  if (tProx < agora - 0.1) tProx = agora + 0.05;         // o celular pausou a página: retoma sem atropelar
+  const limite = agora + (document.hidden ? 1.5 : 0.14);
+  while (tProx < limite) {
+    const tempo = 60 / sel.bpm;
+    if (tempoContagem > 0) {
+      bater(ctx, entrada, 'baqueta', tempoContagem === 4 ? 9 : 7, tProx, 1);
+      tempoContagem--; tProx += tempo;
+      continue;
+    }
+    if (passo === 0) {
+      // se o escolhido ainda não baixou, segue o atual e tenta de novo no próximo ciclo
+      const r = ritmoSel();
+      const novo = pronto(r) ? { estilo: sel.estilo, variacao: sel.variacao, ritmo: r } : noArAgendado || inicial;
+      if (novo.ritmo !== noArAgendado?.ritmo) {
+        noArAgendado = novo;
+        avisar(tProx, () => { noAr = novo; fase = 'tocando'; });
+      }
+    }
+    const r = noArAgendado.ritmo;
+    tocarPasso(ctx, entrada, r, passo, tProx, tempo, agora);
+    tProx += tempo * CICLO / r.passos;
+    passo = (passo + 1) % r.passos;
+  }
+}
+let noArAgendado = null;    // o que já foi agendado, um pouco à frente do que soa
+let inicial = null;
+
+function criarContexto() {
+  const c = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' });
+  c.onstatechange = () => {  // ligação ou outro app tomou o som
+    if (c === ctx && relogio && c.state !== 'running') parar();
+  };
+  ctx = c; entrada = montarSaida(c);
+}
+async function ligarAudio() {
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}   // toca mesmo no silencioso
+  for (let tentativa = 0; tentativa < 2; tentativa++) {
+    if (!ctx) criarContexto();
+    clearTimeout(ctx.dormir);
+    const c = ctx;
+    await Promise.race([c.resume().catch(() => {}), new Promise(r => setTimeout(r, 800))]);
+    if (c.state === 'running') return true;
+    c.close().catch(() => {}); ctx = null;               // contexto travado depois de uma interrupção
+  }
+  return false;
+}
+
+async function tocar() {
+  const s = ++sessao;
+  const r = ritmoSel();
+  inicial = { estilo: sel.estilo, variacao: sel.variacao, ritmo: r };
+  fase = pronto(r) ? 'contando' : 'carregando';
+  desenhar();
+  const ligado = ligarAudio();                            // precisa nascer dentro do toque na tela
+  try { await carregarRitmo(r); erroSom = ''; }
+  catch { if (s === sessao) { fase = 'parado'; erroSom = 'Não consegui baixar os sons. Confira a internet'; desenhar(); } return; }
+  const ok = await ligado;
+  if (s !== sessao) return;
+  if (!ok) { fase = 'parado'; erroSom = 'O som não ligou. Toque de novo'; desenhar(); return; }
+  entrada.gain.cancelScheduledValues(0); entrada.gain.setValueAtTime(1, ctx.currentTime);
+  passo = 0; noAr = noArAgendado = null;
+  tempoContagem = sel.contagem ? 4 : 0;
+  tProx = ctx.currentTime + 0.2;                          // dá tempo de a caixa Bluetooth acordar
+  fase = 'contando';
+  relogio = setInterval(agendar, 25);
+  agendar(); desenhar(); telaAcesa();
+}
+
+function parar() {
+  sessao++;
+  clearInterval(relogio); relogio = 0;
+  fase = 'parado'; noAr = noArAgendado = null;
+  if (ctx) {
+    const c = ctx, t = c.currentTime;
+    entrada.gain.cancelScheduledValues(0); entrada.gain.setValueAtTime(1, t); entrada.gain.linearRampToValueAtTime(0, t + 0.04);
+    for (const v of vivos) try { v.src.stop(t + 0.05); } catch {}
+    c.dormir = setTimeout(() => { if (!relogio && c.state === 'running') c.suspend(); }, 1500);
+  }
+  trava?.release().catch(() => {}); trava = null;
+  desenhar();
+}
+
+/* ───────── Tela acesa ───────── */
+let trava = null;
+async function telaAcesa() {
+  const s = sessao;
+  try {
+    const t = await navigator.wakeLock?.request('screen');
+    if (!t) return;
+    if (s === sessao && relogio) trava = t; else t.release();
+  } catch {}
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && relogio) telaAcesa(); });
+
+/* ───────── Controles ───────── */
+function mudarBpm(v) {
+  sel.bpm = Math.min(BPM_MAX, Math.max(BPM_MIN, Math.round(v)));
+  salvar(); desenhar();
+}
+function escolher(estilo, variacao) {
+  sel.estilo = estilo; sel.variacao = variacao;
+  if (fase === 'parado') sel.bpm = ritmoSel().bpm;
+  carregarRitmo(ritmoSel()).catch(() => {});
+  batidas = [];
+  salvar(); desenhar();
+}
+let batidas = [];
+$('tap').addEventListener('pointerdown', e => {
+  const t = e.timeStamp;
+  if (batidas.length && t - batidas.at(-1) > 2000) batidas = [];
+  batidas.push(t);
+  if (batidas.length > 8) batidas.shift();
+  if (batidas.length > 1) mudarBpm(60000 * (batidas.length - 1) / (t - batidas[0]));
+});
+$('slider').addEventListener('input', e => mudarBpm(+e.target.value));
+document.querySelectorAll('[data-passo]').forEach(b => b.addEventListener('click', () => mudarBpm(sel.bpm + +b.dataset.passo)));
+$('contagem').addEventListener('click', () => { sel.contagem = !sel.contagem; salvar(); desenhar(); });
+$('play').addEventListener('click', () => fase === 'parado' ? tocar() : parar());
+
+document.addEventListener('touchstart', () => {}, { passive: true });   // sem isto o Safari do iPhone ignora :active
+
+/* ───────── Desenhar ───────── */
+const botoesEstilo = Object.keys(RITMOS).map(nome => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.textContent = nome;
+  b.addEventListener('click', () => { if (nome !== sel.estilo) escolher(nome, Object.keys(RITMOS[nome])[0]); });
+  $('estilos').append(b);
+  return b;
+});
+let estiloDesenhado = null;
+function desenhar() {
+  const pendente = noAr && noAr.ritmo !== ritmoSel();
+  for (const b of botoesEstilo) {
+    const escolhido = b.textContent === sel.estilo;
+    const tocaAgora = noAr ? b.textContent === noAr.estilo : escolhido;
+    b.classList.toggle('sel', tocaAgora);
+    b.classList.toggle('prox', escolhido && !tocaAgora);
+    b.setAttribute('aria-pressed', escolhido);
+  }
+  const vars = RITMOS[sel.estilo];
+  if (estiloDesenhado !== sel.estilo) {
+    estiloDesenhado = sel.estilo;
+    $('variacoes').classList.toggle('duas', Object.keys(vars).length === 2);
+    $('variacoes').replaceChildren(...Object.keys(vars).map(nome => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.dataset.nome = nome;
+      b.append(nome, document.createElement('small'));
+      b.addEventListener('click', () => { if (nome !== sel.variacao) escolher(sel.estilo, nome); });
+      return b;
+    }));
+  }
+  for (const b of $('variacoes').children) {
+    const escolhido = b.dataset.nome === sel.variacao;
+    const tocaAgora = noAr ? vars[b.dataset.nome] === noAr.ritmo : escolhido;
+    b.classList.toggle('sel', tocaAgora);
+    b.classList.toggle('prox', escolhido && !tocaAgora);
+    b.setAttribute('aria-pressed', escolhido);
+    b.querySelector('small').textContent = escolhido && !tocaAgora ? 'próximo' : vars[b.dataset.nome].bpm + ' bpm';
+  }
+  $('bpm').textContent = sel.bpm;
+  $('slider').value = sel.bpm;
+  $('slider').style.setProperty('--p', (sel.bpm - BPM_MIN) / (BPM_MAX - BPM_MIN) * 100 + '%');
+  $('contagem').setAttribute('aria-checked', sel.contagem);
+  document.body.classList.toggle('tocando', fase !== 'parado');
+  $('play').querySelector('span').textContent = fase === 'parado' ? 'Tocar' : 'Parar';
+
+  const nome = (e, v) => `${e} · ${v}`;
+  const titulo = { parado: 'Parado', carregando: 'Carregando sons…', contando: sel.contagem ? 'Contando…' : 'Começando…', tocando: 'Tocando' }[fase];
+  const linha = document.createElement('small');
+  linha.textContent = erroSom && fase === 'parado' ? erroSom
+    : pendente ? 'Próximo: ' + nome(sel.estilo, sel.variacao)
+    : noAr ? nome(noAr.estilo, noAr.variacao) : nome(sel.estilo, sel.variacao);
+  linha.className = pendente || (erroSom && fase === 'parado') ? 'prox' : '';
+  const chave = titulo + linha.textContent;
+  if ($('estado').dataset.chave !== chave) { $('estado').dataset.chave = chave; $('estado').replaceChildren(titulo, linha); }
+}
+
+desenhar();
+if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+carregarTudo();
+</script>
+</body>
+</html>
